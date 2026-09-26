@@ -1,0 +1,196 @@
+:root {
+  --green-deep:   #123128;
+  --green:        #1D4B3E;
+  --green-soft:   #2E6353;
+  --gold:         #C6A15B;
+  --gold-soft:    #E7D3A6;
+  --paper:        #F7F2E7;
+  --card:         #FFFDF8;
+  --ink:          #22221C;
+  --ink-muted:    #63625A;
+  --line:         #E4D9BE;
+  --badge-masjid-bg: #1D4B3E;
+  --badge-langgar-bg: #8A6A2E;
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14201B;
+    --card: #1B2B24;
+    --ink: #EFE9DA;
+    --ink-muted: #A9A296;
+    --line: #33443A;
+    --gold-soft: #4A3F27;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #14201B;
+  --card: #1B2B24;
+  --ink: #EFE9DA;
+  --ink-muted: #A9A296;
+  --line: #33443A;
+  --gold-soft: #4A3F27;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+.pattern-band {
+  height: 14px;
+  background-image: repeating-linear-gradient(135deg, var(--gold) 0 6px, transparent 6px 14px);
+  opacity: 0.55;
+}
+
+header.hero {
+  padding: 48px 24px 36px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, var(--gold-soft) 0%, transparent 60%),
+    var(--green-deep);
+  color: #F6EFDD;
+}
+
+.logo {
+  max-width: 90px;
+  height: auto;
+  margin: 0 auto 20px;
+  display: block;
+}
+
+.hero h1 {
+  font-family: "Amiri", serif;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.6vw, 2rem);
+  line-height: 1.3;
+  margin: 0 0 10px;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero .period {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(#FFD700);
+  margin: 0 0 14px;
+}
+
+.hero .sub {
+  font-family: "Amiri", serif;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  color: #D8CDB2;
+  margin: 0;
+}
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+thead th {
+  text-align: left;
+  font-family: "Amiri", serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--green);
+  background: var(--gold-soft);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (prefers-color-scheme: dark) {
+  thead th { color: var(--gold); }
+}
+
+tbody td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: rgba(198,161,91,0.06); }
+
+td.no { color: var(--ink-muted); width: 40px; }
+td.tanggal { color: var(--ink-muted); white-space: nowrap; }
+td.nama { font-weight: 600; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #F6EFDD;
+  white-space: nowrap;
+}
+.badge.masjid  { background: var(--badge-masjid-bg); }
+.badge.langgar { background: var(--badge-langgar-bg); }
+
+.legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 18px 0 34px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend .dot.masjid  { background: var(--badge-masjid-bg); }
+.legend .dot.langgar { background: var(--badge-langgar-bg); }
+
+.note {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+.note b { color: var(--green-soft); }
+
+@media (prefers-color-scheme: dark) {
+  .note b { color: var(--gold); }
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px 46px;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+  margin: 0 20px;
+}
+
+footer .masjid { color: var(--green-soft); font-weight: 600; margin-bottom: 4px; }
+
+@media (prefers-color-scheme: dark) {
+  footer .masjid { color: var(--gold); }
+}
